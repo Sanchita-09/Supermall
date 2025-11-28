@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Offer Details</title>
+    <style>
+        body {
+            background: url("{% static 'images/bg.jpg' %}") center/cover no-repeat;
+            font-family: Arial, sans-serif;
+            color: white;
+            margin: 0;
+        }
+        .overlay {
+            background: rgba(0,0,0,0.6);
+            min-height: 100vh;
+            padding: 40px;
+        }
+        h1 { text-align: center; }
+        .btn-back {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 15px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+        }
+        .details-box {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 12px;
+            width: 70%;
+            margin: 0 auto;
+        }
+        .detail-item { margin: 10px 0; }
+    </style>
+</head>
+<body>
+<div class="overlay">
+    <a href="{% url 'manage_offers' %}" class="btn-back">← Back to Offers</a>
+    <h1>Offer Details</h1>
+    <div class="details-box">
+        <p class="detail-item"><b>Offer Title:</b> {{ offer.title }}</p>
+        <p class="detail-item"><b>Shop Name:</b> {{ offer.shop.name }}</p>
+        <p class="detail-item"><b>Discount:</b> {{ offer.discount }}%</p>
+        <p class="detail-item"><b>Valid From:</b> {{ offer.start_date }}</p>
+        <p class="detail-item"><b>Valid Until:</b> {{ offer.end_date }}</p>
+        <p class="detail-item"><b>Description:</b> {{ offer.description }}</p>
+    </div>
+</div>
+</body>
+</html>

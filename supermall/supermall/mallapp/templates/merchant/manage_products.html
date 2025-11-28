@@ -1,0 +1,173 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Products</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: url("{% static 'images/bg.jpg' %}") center/cover no-repeat fixed;
+            color: white;
+        }
+        .overlay {
+            background: rgba(0, 0, 0, 0.8);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+        header {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px;
+            text-align: center;
+            font-size: 24px;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        nav {
+            text-align: center;
+            background: rgba(255,255,255,0.08);
+            padding: 12px;
+        }
+        nav a {
+            color: #ccc;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        nav a:hover { color: #fff; }
+
+        .container {
+            width: 90%;
+            margin: 40px auto;
+            background: rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .container h2 {
+            text-align: center;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .add-btn {
+            display: block;
+            width: fit-content;
+            margin: 0 auto 25px;
+            padding: 10px 20px;
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .add-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .action-btn {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .edit-btn {
+            background: #007bff;
+        }
+
+        .edit-btn:hover {
+            background: #0069d9;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+        }
+
+        .delete-btn:hover {
+            background: #c82333;
+        }
+
+        .no-products {
+            text-align: center;
+            color: #ccc;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="overlay">
+    <header>Merchant Dashboard - Manage Products</header>
+    <nav>
+        <a href="{% url 'merchant_dashboard' %}">Dashboard</a>
+        <a href="{% url 'add_shop' %}">Add Shop</a>
+        <a href="{% url 'manage_offers' %}">Manage Offers</a>
+        <a href="{% url 'view_orders' %}">View Orders</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </nav>
+
+    <div class="container">
+        <h2>Product List</h2>
+
+        <a href="{% url 'add_product' %}" class="add-btn">+ Add New Product</a>
+
+        {% if products %}
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Actions</th>
+            </tr>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.id }}</td>
+                <td>{{ product.name }}</td>
+                <td>₹{{ product.price }}</td>
+                <td>{{ product.stock }}</td>
+                <td>
+                    <a href="{% url 'edit_product' product.id %}">
+                        <button class="action-btn edit-btn">Edit</button>
+                    </a>
+                    <a href="{% url 'delete_product' product.id %}">
+                        <button class="action-btn delete-btn">Delete</button>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+            <p class="no-products">No products added yet.</p>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>

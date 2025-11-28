@@ -1,0 +1,203 @@
+{% load static %}
+{% get_media_prefix as MEDIA_URL %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SuperMall | Browse Shops</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.9)),
+                        url("{% static 'images/bg.jpg' %}") center/cover no-repeat fixed;
+            color: #fff;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.85);
+            padding: 16px 0;
+            text-align: center;
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            background: rgba(255,255,255,0.08);
+            text-align: center;
+            padding: 12px 0;
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        nav a {
+            color: #ccc;
+            margin: 0 18px;
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #00b7ff;
+            text-shadow: 0 0 10px rgba(0,183,255,0.6);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 50px auto;
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 22px;
+            padding: 40px;
+            box-shadow: 0 8px 35px rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 28px;
+            font-weight: 600;
+            color: #00b7ff;
+            text-shadow: 0 0 10px rgba(0,183,255,0.5);
+            text-transform: uppercase;
+        }
+
+        .shops-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+            justify-items: center;
+        }
+
+        .shop-card {
+            width: 100%;
+            max-width: 320px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 18px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            transition: transform 0.35s ease, box-shadow 0.3s ease, background 0.3s ease;
+        }
+
+        .shop-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255,255,255,0.18);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+        }
+
+        .shop-image-container {
+            position: relative;
+            width: 100%;
+            height: 220px;
+        }
+
+        .shop-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            position: relative;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .shop-name-overlay {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.6);
+            color: #00ffff;
+            font-size: 20px;
+            font-weight: 600;
+            text-align: center;
+            padding: 6px 0;
+            z-index: 5;
+            text-shadow: 0 0 6px rgba(0,0,0,0.7);
+        }
+
+        .shop-card p {
+            font-size: 14px;
+            color: #ccc;
+            margin: 12px 0 15px;
+            line-height: 1.5;
+        }
+
+        .view-btn {
+            background: linear-gradient(90deg, #00b7ff, #0072ff);
+            border: none;
+            color: #fff;
+            padding: 9px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 15px;
+            margin-bottom: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .view-btn:hover {
+            transform: scale(1.06);
+            box-shadow: 0 0 12px rgba(0,183,255,0.6);
+        }
+
+        .no-shops {
+            text-align: center;
+            color: #aaa;
+            font-size: 18px;
+            margin-top: 40px;
+        }
+        .shop-card p strong {
+    color: #00ffff;
+    font-size: 18px;
+    display: block;
+    margin-bottom: 6px;
+    text-shadow: 0 0 6px rgba(0,0,0,0.7);
+}
+
+    </style>
+</head>
+<body>
+    <header>🛍 SuperMall - Browse Shops</header>
+    <nav>
+        <a href="{% url 'user_dashboard' %}">Dashboard</a>
+        <a href="{% url 'view_offers' %}">Offers</a>
+        <a href="{% url 'order_history' %}">Orders</a>
+        <a href="{% url 'wishlist' %}">Wishlist</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </nav>
+
+    <div class="container">
+        <h2>Available Shops</h2>
+
+        {% if shops %}
+        <div class="shops-grid">
+            {% for shop in shops %}
+            <div class="shop-card">
+                <div class="shop-image-container">
+                    {% if shop.image %}
+                        <img src="{{ shop.image.url }}" alt="{{ shop.name }}">
+                    {% else %}
+                        <img src="{{ MEDIA_URL }}shops/tshirt.jpeg" alt="{{ shop.name }}">
+                    {% endif %}
+                </div>
+                <p> {{ shop.shop_name }}<br>
+                    Category: {{ shop.category }}<br>
+                    Location: {{ shop.location }}
+                </p>
+                <a href="{% url 'view_products' shop.id %}">
+                    <button class="view-btn">View Products</button>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+            <p class="no-shops">No shops available right now.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

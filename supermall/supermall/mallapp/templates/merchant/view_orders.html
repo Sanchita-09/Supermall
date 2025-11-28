@@ -1,0 +1,148 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Orders</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: url("{% static 'images/bg.jpg' %}") center/cover fixed;
+            color: white;
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 0;
+        }
+        header {
+            position: relative;
+            z-index: 2;
+            background: rgba(0,0,0,0.7);
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        nav {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            background: rgba(255,255,255,0.08);
+            padding: 12px;
+            backdrop-filter: blur(8px);
+        }
+        nav a {
+            color: #ccc;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        nav a:hover { color: #fff; }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            margin: 40px auto;
+            background: rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        }
+        h2 {
+            margin-top: 0;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 25px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 14px;
+            text-align: left;
+        }
+        th {
+            background: rgba(255,255,255,0.12);
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background: rgba(255,255,255,0.07);
+        }
+        tr:hover {
+            background: rgba(255,255,255,0.12);
+        }
+        button {
+            background: linear-gradient(90deg, #0078ff, #005fcc);
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background: linear-gradient(90deg, #339cff, #0078ff);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+
+    <header>Merchant Dashboard - View Orders</header>
+
+    <nav>
+        <a href="{% url 'merchant_dashboard' %}">Dashboard</a>
+        <a href="{% url 'add_shop' %}">Add Shop</a>
+        <a href="{% url 'manage_products' %}">Manage Products</a>
+        <a href="{% url 'merchant_manage_offers' %}">Manage Offers</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </nav>
+
+    <div class="container">
+        <h2>Order Details</h2>
+        <table>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Product</th>
+                <th>Amount</th>
+                <th>Status</th>
+            </tr>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.id }}</td>
+                <td>{{ order.user.username }}</td>
+                <td>{{ order.product.name }}</td>
+                <td>₹{{ order.total_amount }}</td>
+                <td>
+                    {% if order.status == 'Delivered' %}
+                        Delivered
+                    {% else %}
+                        <form method="POST" action="{% url 'mark_delivered' order.id %}">
+                            {% csrf_token %}
+                            <button type="submit">Mark as Delivered</button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+            
+        </table>
+    </div>
+</body>
+</html>

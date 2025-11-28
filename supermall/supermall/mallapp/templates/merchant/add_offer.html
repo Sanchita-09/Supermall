@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Offer</title>
+    <style>
+        body {
+            background: url("{% static 'images/bg.jpg' %}") center/cover fixed;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+        .form-container {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 40px;
+            border-radius: 20px;
+            width: 420px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 15px rgba(0,0,0,0.4);
+        }
+        h2 {
+            margin-bottom: 25px;
+            font-size: 24px;
+            color: #fff;
+        }
+        form input, form textarea {
+            width: 90%;
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            background: rgba(255,255,255,0.12);
+            color: white;
+            font-size: 14px;
+        }
+        form input::placeholder, form textarea::placeholder {
+            color: #bbb;
+        }
+        form button {
+            background: linear-gradient(90deg, #ff9800, #e67e00);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 15px;
+            color: white;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+        form button:hover {
+            background: linear-gradient(90deg, #ffa726, #ff9800);
+            transform: scale(1.05);
+        }
+        a {
+            color: #ccc;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        a:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+    <div class="form-container">
+        <h2>Add New Offer</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="title" placeholder="Offer Title" required><br>
+            <input type="text" name="discount" placeholder="Discount (e.g. 30%)" required><br>
+            <input type="date" name="valid_till" required><br>
+            <textarea name="description" placeholder="Description (optional)" rows="3"></textarea><br>
+            <button type="submit">Add Offer</button>
+        </form>
+        <a href="{% url 'merchant_manage_offers' %}">← Back to Offers</a>
+    </div>
+</body>
+</html>

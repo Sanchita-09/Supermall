@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Offers</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Poppins, sans-serif;
+            background: #1e1e1e;
+            color: white;
+        }
+        header {
+            background: #111;
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+        }
+        nav {
+            background: rgba(255,255,255,0.05);
+            text-align: center;
+            padding: 10px;
+        }
+        nav a {
+            color: #ccc;
+            margin: 0 15px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        nav a:hover { color: #fff; }
+        .container {
+            width: 85%;
+            margin: 40px auto;
+            background: rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .offer {
+            background: rgba(255,255,255,0.06);
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        button {
+            background: #ff9800;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover { background: #e68900; }
+        .no-offers {
+            text-align: center;
+            color: #aaa;
+            font-size: 18px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <header>User Dashboard - View Offers</header>
+    <nav>
+        <a href="{% url 'user_dashboard' %}">Dashboard</a>
+        <a href="{% url 'view_shops' %}">View Shops</a>
+        
+        <a href="{% url 'order_history' %}">Order History</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </nav>
+
+    <div class="container">
+        <h2>Active Offers</h2>
+        {% if offers %}
+            {% for offer in offers %}
+<div class="offer-card">
+    <h3>{{ offer.title }}</h3>
+    <p>{{ offer.description }}</p>
+
+    {% if offer.product %}
+        <a href="{% url 'place_order' offer.product.id %}" class="btn">Buy Now</a>
+    {% else %}
+        <p style="color:red;">No product linked to this offer</p>
+    {% endif %}
+</div>
+{% endfor %}
+
+        {% else %}
+            <p class="no-offers">No active offers available right now.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SuperMall</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+   
+   <a href="{% url 'login' %}">Login</a>
+   <a href="{% url 'signup' %}">Signup</a>
+
+  </nav>
+
+  <div class="home-center">
+
+    <!-- Django Messages -->
+    {% for message in messages %}
+      <p>{{ message }}</p>
+    {% endfor %}
+
+    {% block content %}
+
+    <div class="home-hero">
+
+      <h1 class="hero-title">Welcome to SuperMall</h1>
+
+      <p class="hero-subtitle">
+        Discover trusted shops, explore categories, and enjoy a smart, seamless shopping experience — all in one place.
+      </p>
+
+      <!-- Main Info Box -->
+      <div class="hero-info-box">
+        <p>
+          Whether you're exploring local stores or managing your own shop, SuperMall helps you connect, grow, and shop with confidence.
+          Join us today and experience a simpler, faster way to browse and manage your marketplace.
+        </p>
+      </div>
+
+      <!-- Feature Highlights -->
+      <div class="features">
+        <div class="feature-card">
+          <h3>🔍 Explore Shops</h3>
+          <p>Find trusted stores with detailed listings and categories.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>🛍 Easy Shopping</h3>
+          <p>Smooth browsing with clean UI and fast load times.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>📦 Shop Management</h3>
+          <p>Sellers can easily manage listings and customers.</p>
+        </div>
+      </div>
+      
+    </div>
+
+    {% endblock %}
+
+  </div>
+
+<footer class="footer">
+    <p>© 2025 SuperMall — All Rights Reserved.</p>
+    <p class="footer-links">
+        <a href="#">Privacy Policy</a> |
+        <a href="#">Terms & Conditions</a> |
+        <a href="#">Support</a>
+    </p>
+</footer>
+
+</body>
+</html>

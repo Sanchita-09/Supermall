@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Add Announcement</title>
+    <style>
+        body {
+            background: url("{% static 'images/bg.jpg' %}") center/cover no-repeat;
+            font-family: Arial, sans-serif;
+            color: white;
+            margin: 0;
+        }
+        .overlay {
+            background: rgba(0,0,0,0.6);
+            min-height: 100vh;
+            padding: 40px;
+        }
+        h1 { text-align: center; margin-bottom: 20px; text-transform: uppercase; color:#ffd700}
+        form {
+            background: rgba(255,255,255,0.05);
+            padding: 22px;
+            border-radius: 12px;
+            width: 60%;
+            margin: 0 auto;
+        }
+        label { display:block; margin-top:10px; font-weight:600; }
+        input, textarea, select {
+            width:100%;
+            padding:10px;
+            margin-top:6px;
+            border-radius:6px;
+            border: none;
+        }
+        .btn {
+            margin-top:16px;
+            padding:10px 18px;
+            background: rgba(255,255,255,0.12);
+            border-radius:8px;
+            color: white;
+            text-decoration: none;
+            font-weight:600;
+            display:inline-block;
+        }
+    </style>
+</head>
+<body>
+<div class="overlay">
+    <a href="{% url 'manage_announcements' %}" class="btn">← Back</a>
+    <h1>Add Announcement</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <label>Title</label>
+        <input type="text" name="title" required>
+
+        <label>Message</label>
+        <textarea name="message" rows="6" required></textarea>
+
+        <label>Target</label>
+        <select name="target" required>
+            <option value="user">Users Only</option>
+            <option value="merchant">Merchants Only</option>
+            <option value="both" selected>Users & Merchants</option>
+        </select>
+
+        <button type="submit" class="btn">Create Announcement</button>
+    </form>
+</div>
+</body>
+</html>

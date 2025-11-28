@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Offers</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Poppins, sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+                        url("{% static 'images/bg.jpg' %}") center/cover no-repeat fixed;
+            color: white;
+        }
+        header {
+            background: rgba(0,0,0,0.8);
+            padding: 15px;
+            text-align: center;
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+        nav {
+            background: rgba(255,255,255,0.1);
+            text-align: center;
+            padding: 12px;
+        }
+        nav a {
+            color: #ccc;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        nav a:hover { color: #fff; }
+        .container {
+            width: 90%;
+            margin: 40px auto;
+            background: rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 20px;
+            backdrop-filter: blur(8px);
+        }
+        h2 { text-align: center; margin-bottom: 20px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td { padding: 12px; text-align: left; }
+        th { background: rgba(255,255,255,0.1); }
+        tr:nth-child(even) { background: rgba(255,255,255,0.05); }
+        .btn {
+            background: #ff9800;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+        }
+        .btn:hover { background: #e68900; }
+        .add-offer {
+            display: inline-block;
+            margin: 10px 0;
+            background: #28a745;
+            padding: 10px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+        }
+        .add-offer:hover { background: #218838; }
+    </style>
+</head>
+<body>
+    <header>Merchant Dashboard - Manage Offers</header>
+    <nav>
+        <a href="{% url 'merchant_dashboard' %}">Dashboard</a>
+        <a href="{% url 'manage_products' %}">Manage Products</a>
+        <a href="{% url 'add_offer' %}">Add Offer</a>
+        <a href="{% url 'view_orders' %}">View Orders</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </nav>
+
+    <div class="container">
+        <h2>Current Offers</h2>
+        <a href="{% url 'add_offer' %}" class="add-offer">+ Add New Offer</a>
+        {% if offers %}
+        <table>
+            <tr>
+                <th>Title</th>
+                <th>Discount</th>
+                <th>Valid Till</th>
+                <th>Description</th>
+            </tr>
+            {% for offer in offers %}
+            <tr>
+                <td>{{ offer.title }}</td>
+                <td>{{ offer.discount }}</td>
+                <td>{{ offer.valid_till }}</td>
+                <td>{{ offer.description }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p style="text-align:center;">No offers added yet.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

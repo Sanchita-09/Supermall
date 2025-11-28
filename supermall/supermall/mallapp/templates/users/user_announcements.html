@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Announcements</title>
+    <style>
+        body {
+            background: url("{% static 'images/bg.jpg' %}") center/cover no-repeat;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+        .overlay {
+            background: rgba(0,0,0,0.6);
+            min-height: 100vh;
+            padding: 40px;
+        }
+        h1 { text-align: center; margin-bottom: 30px; text-transform: uppercase; }
+        .announcement {
+            background: rgba(255,255,255,0.1);
+            margin: 15px auto;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 700px;
+            transition: 0.3s;
+        }
+        .announcement:hover { background: rgba(255,255,255,0.25); }
+        .date { font-size: 14px; color: #ddd; margin-bottom: 10px; }
+        .back { position: absolute; top: 20px; left: 30px; }
+        a { color: white; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="overlay">
+    <a href="{% url 'user_dashboard' %}" class="back">← Back to Dashboard</a>
+    <h1>📢 Announcements</h1>
+    {% for a in announcements %}
+        <div class="announcement">
+            <div class="date">{{ a.date_posted|date:"M d, Y" }}</div>
+            <h3>{{ a.title }}</h3>
+            <p>{{ a.message }}</p>
+        </div>
+    {% empty %}
+        <p style="text-align:center;">No announcements available.</p>
+    {% endfor %}
+</div>
+</body>
+</html>

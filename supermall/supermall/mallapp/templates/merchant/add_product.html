@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Product</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Poppins, sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+                        url("{% static 'images/bg.jpg' %}") no-repeat center center/cover;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .form-container {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            border-radius: 16px;
+            width: 420px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 15px rgba(0,0,0,0.4);
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        form input, form textarea, form select {
+            width: 92%;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 14px;
+        }
+        form input::placeholder, form textarea::placeholder {
+            color: #bbb;
+        }
+        form button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+        form button:hover {
+            background: #218838;
+        }
+        a {
+            color: #ccc;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        a:hover {
+            color: #fff;
+        }
+        .note {
+            font-size: 13px;
+            color: #ddd;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Add New Product</h2>
+
+        {# Show a quick message if merchant has no shops (view already redirects) #}
+        {% if not shops %}
+            <p class="note">You don't have any shops yet. <a href="{% url 'add_shop' %}">Create a shop first</a>.</p>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <!-- Shop selection dropdown -->
+    <select name="shop_id" required style="width:97%; padding:10px; border-radius:10px; background:rgba(255,255,255,0.1); color:rgb(206, 191, 191); border:none; margin-bottom:12px;">
+        <option value="">-- Select Shop --</option>
+        {% for shop in shops %}
+            <option value="{{ shop.id }}">{{ shop.shop_name }}</option>
+        {% endfor %}
+    </select><br>
+
+    <input type="text" name="name" placeholder="Product Name" required><br>
+    <input type="number" step="0.01" name="price" placeholder="Price (₹)" required><br>
+    <input type="number" name="stock" placeholder="Stock Quantity" required><br>
+    <textarea name="description" placeholder="Product Description" rows="3"></textarea><br>
+    <input type="file" name="image"><br>
+    <button type="submit">Add Product</button>
+</form>
+
+
+        <a href="{% url 'manage_products' %}">← Back to Products</a>
+    </div>
+</body>
+</html>

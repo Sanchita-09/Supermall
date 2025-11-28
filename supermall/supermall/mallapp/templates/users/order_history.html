@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order History</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Poppins, sans-serif;
+            background: #1a1a1a;
+            color: white;
+        }
+        header {
+            background: #111;
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+        }
+        nav {
+            background: rgba(255,255,255,0.05);
+            text-align: center;
+            padding: 10px;
+        }
+        nav a {
+            color: #ccc;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+        nav a:hover { color: #fff; }
+        .container {
+            width: 85%;
+            margin: 40px auto;
+            background: rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+        th { background: rgba(255,255,255,0.1); }
+        tr:nth-child(even) { background: rgba(255,255,255,0.05); }
+        .no-orders {
+            text-align: center;
+            color: #ccc;
+            padding: 30px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <header>User Dashboard - Order History</header>
+    <nav>
+        <a href="/user/dashboard/">Dashboard</a>
+        <a href="/user/view_shops/">View Shops</a>
+        <a href="/user/view_offers/">View Offers</a>
+        <a href="/logout/">Logout</a>
+    </nav>
+
+    <div class="container">
+        <h2>Your Orders</h2>
+
+        {% if orders %}
+        <table>
+            <tr>
+                <th>Order ID</th>
+                <th>Shop</th>
+                <th>Product</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.id }}</td>
+                <td>{{ order.shop.shop_name }}</td>
+
+                <td>
+                    {% if order.product %}
+                        {{ order.product.name }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+
+                <td>₹{{ order.total_amount }}</td>
+                <td>{{ order.status }}</td>
+                <td>{{ order.date_ordered|date:"d M Y" }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% else %}
+        <div class="no-orders">
+            You haven't placed any orders yet.
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

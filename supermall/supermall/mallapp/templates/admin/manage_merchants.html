@@ -1,0 +1,114 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Merchants</title>
+    <style>
+        body {
+            background: url("{% static 'images/bg.jpg' %}") center/cover no-repeat fixed;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            margin: 0;
+        }
+        .overlay {
+            background: rgba(0, 0, 0, 0.7);
+            min-height: 100vh;
+            padding: 40px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+        .btn-back {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-back:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .list-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 16px;
+            margin: 0 auto;
+            width: 85%;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: white;
+            text-align: center;
+        }
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        th {
+            background: rgba(255,255,255,0.2);
+            font-weight: bold;
+        }
+        tr:hover {
+            background: rgba(255,255,255,0.1);
+            transition: 0.3s;
+        }
+        a.action {
+            color: #00ff99;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        a.action:hover {
+            text-decoration: underline;
+        }
+        a.delete {
+            color: #ff6666;
+        }
+    </style>
+</head>
+<body>
+<div class="overlay">
+    <a href="{% url 'admin_dashboard' %}" class="btn-back">← Back to Dashboard</a>
+    <h1>Manage Merchants</h1>
+
+    <div class="list-box">
+        {% if merchants %}
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Merchant Name</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            {% for merchant in merchants %}
+            <tr>
+                <td>{{ merchant.id }}</td>
+                <td>{{ merchant.user.username }}</td>
+                <td>{{ merchant.user.email }}</td>
+                <td>{{ merchant.is_approved|yesno:"Approved,Pending" }}</td>
+                <td>
+                    <a href="{% url 'approve_merchant' merchant.id %}" class="action">
+                        {% if merchant.is_approved %}approve{% else %}uapprove{% endif %}
+                    </a>
+                    |
+                    <a href="{% url 'delete_merchant' merchant.id %}" class="action delete">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p style="text-align:center;">No merchants found.</p>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>
